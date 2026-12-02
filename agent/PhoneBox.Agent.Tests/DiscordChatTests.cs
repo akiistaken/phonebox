@@ -88,9 +88,13 @@ public sealed class DiscordChatTests : IDisposable
     public void The_chat_needs_its_setting_and_a_Discord_widget_on_an_enabled_page()
     {
         Assert.True(DiscordMonitor.ChatWanted(Store(chat: true).Get()));
+        Assert.True(DiscordMonitor.ChatTabWanted(Store(chat: true).Get()));
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: false).Get()));
+        Assert.False(DiscordMonitor.ChatTabWanted(Store(chat: false).Get()));
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: true, widget: false).Get()));
+        Assert.False(DiscordMonitor.ChatTabWanted(Store(chat: true, widget: false).Get()));
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: true, pageEnabled: false).Get()));
+        Assert.False(DiscordMonitor.ChatTabWanted(Store(chat: true, pageEnabled: false).Get()));
     }
 
     [Fact]
@@ -98,6 +102,7 @@ public sealed class DiscordChatTests : IDisposable
     {
         var cfg = Store(chat: true, control: true, widgetType: "discord-chat").Get();
         Assert.True(DiscordMonitor.ChatWanted(cfg));
+        Assert.False(DiscordMonitor.ChatTabWanted(cfg));
         Assert.True(DiscordMonitor.ChatOpenControl(cfg));
         Assert.False(DiscordMonitor.NotificationsWanted(cfg));
         Assert.False(DiscordMonitor.WidgetControl(cfg));

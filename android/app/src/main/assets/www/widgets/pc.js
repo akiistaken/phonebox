@@ -786,7 +786,7 @@ W['discord-bar'] = {
       hide(false);
       const live = !!share?.active;
       const quiet = { ...s, members: s.members.map(({ speaking, ...m }) => m), notifications: null };
-      const key = JSON.stringify([quiet, data.control, data.share, data.shareState, data.chat, data.chatUnread, busy, live, share?.name, shareBusy]);
+      const key = JSON.stringify([quiet, data.control, data.share, data.shareState, data.chatTab, data.chatUnread, busy, live, share?.name, shareBusy]);
       if (!force && key === lastKey) { for (const m of s.members) rings.get(m.id)?.classList.toggle('speaking', !!m.speaking); return; }
       lastKey = key;
       rings.clear();
@@ -813,7 +813,7 @@ W['discord-bar'] = {
         screen.addEventListener('click', () => { haptic(); dcOpen('share'); });
       }
       let chatB = null;
-      if (data.chat) {
+      if (data.chatTab) {
         chatB = labelled(h('button', 'dcb-btn chat', icon('message-square'), h('span', 'dcb-l', t('w.discord.chat')), data.chatUnread ? h('span', 'dcb-dot') : null), t('w.discord.chat'));
         chatB.addEventListener('click', () => { haptic(); dcOpen('chat'); });
       }
@@ -880,17 +880,6 @@ const dcParseNote = (n, me) => {
 const dcStoreKey = (prefix, page, w) => (!PREVIEW && w?.id
   ? `${prefix}:${encodeURIComponent(page?.id || '')}:${encodeURIComponent(w.id)}`
   : null);
-const dcReadClear = (key) => {
-  if (!key) return null;
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch (_) { return null; }
-};
-const dcWriteClear = (key, val) => {
-  if (!key) return;
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
-};
 
 // Discord quick view (discord-chat): read-only glanceable feed following the chat chosen in the Discord widget
 // (or the active voice channel), polling with peek=true every 5 s so it does not suppress the Discord widget's dot.
@@ -898,7 +887,7 @@ W['discord-chat'] = {
   needs: ['tick', 'fast'],
   create(box, { page, w }) {
     const storeKey = dcStoreKey('dc-chat-clear', page, w);
-    const savedMap = dcReadClear(storeKey);
+    const savedMap = storeKey ? store.get(storeKey, null) : null;
     const clearedByChan = savedMap && typeof savedMap === 'object' ? { ...savedMap } : {};
     let data = null, chat = null, lastKey = '';
     let chatAsked = 0, chatWaiting = 0, seenChanId = null, seenTs = 0, destroyed = false;
@@ -931,7 +920,7 @@ W['discord-chat'] = {
       const entries = Object.entries(clearedByChan).sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0)).slice(0, 25);
       for (const k of Object.keys(clearedByChan)) delete clearedByChan[k];
       for (const [k, v] of entries) clearedByChan[k] = v;
-      dcWriteClear(storeKey, clearedByChan);
+      if (storeKey) store.set(storeKey, clearedByChan);
     };
     const render = (force = false) => {
       if (destroyed) return;
@@ -961,7 +950,7 @@ W['discord-chat'] = {
         clearedIds.clear();
         seenTs = rawMsgs.reduce((mx, m) => Math.max(mx, Number(m.ts) || 0), 0);
       }
-      const isSelf = (m) => m.self === true || (!!chat.meId && !!m.authorId && m.authorId === chat.meId);
+      const isSelf = (m) => m.self === true;
       const isRead = (m) => {
         const ts = Number(m.ts) || 0;
         return ts > 0 ? (clearedAt > 0 && ts <= clearedAt) : clearedIds.has(m.id);
@@ -1068,7 +1057,7 @@ W['discord-pings'] = {
   needs: ['tick', 'fast'],
   create(box, { o, page, reflow, w }) {
     const storeKey = dcStoreKey('dc-pings-clear', page, w);
-    const saved = dcReadClear(storeKey);
+    const saved = storeKey ? store.get(storeKey, null) : null;
     let data = null, lastKey = '', idx = 0, clearedAt = Number(saved?.ts) || 0, lastCycle = Date.now(), destroyed = false;
     const clearedIds = new Set(Array.isArray(saved?.ids) ? saved.ids : []);
     const showText = o.text === true;
@@ -1166,7 +1155,7 @@ W['discord-pings'] = {
         const newestTs = items.reduce((mx, x) => Math.max(mx, x.ts), 0);
         if (newestTs > 0) clearedAt = Math.max(clearedAt, newestTs);
         for (const x of items) if (!(x.ts > 0)) clearedIds.add(x.id);
-        dcWriteClear(storeKey, { ts: clearedAt, ids: [...clearedIds].slice(-20) });
+        if (storeKey) store.set(storeKey, { ts: clearedAt, ids: [...clearedIds].slice(-20) });
         idx = 0;
         render(true);
       });

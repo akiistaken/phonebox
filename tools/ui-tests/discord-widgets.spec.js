@@ -1,16 +1,17 @@
 const { test, expect } = require('@playwright/test');
 
 // Discord quick view (discord-chat) and Discord ping ticker (discord-pings).
+const bar = (id, x, y, w, h, options = {}) => ({ id, type: 'discord-bar', x, y, w, h, options: { control: true, ...options } });
 const chat = (id, x, y, w, h, options = {}) => ({ id, type: 'discord-chat', x, y, w, h, options });
 const pings = (id, x, y, w, h, options = {}) => ({ id, type: 'discord-pings', x, y, w, h, options });
 const note = (id, x, y, w, h) => ({ id, type: 'note', x, y, w, h, options: { text: id } });
 
-async function show(page, widgets, { discord = { chat: true }, display = {} } = {}) {
+async function show(page, widgets, { discord = { chat: true }, display = {}, more = [] } = {}) {
   await page.goto('/panel/');
   await page.evaluate(({ pages, discord, display }) => {
     localStorage.clear();
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord, display, pages }));
-  }, { pages: [{ id: 'home', title: 'Home', enabled: true, widgets }], discord, display });
+  }, { pages: [{ id: 'home', title: 'Home', enabled: true, widgets }, ...more], discord, display });
   await page.reload();
 }
 
@@ -343,6 +344,57 @@ test('Discord ping ticker drops stale pings, uses localized DM badge, ignores no
   await expect(box.locator('.dcp-quiet')).toBeVisible();
   await page.evaluate(() => window.__setPingStage(2));
   await expect(box.locator('.dcp-msg')).toContainText('newer ping after clear', { timeout: 5000 });
+});
+
+test('Discord current-channel bar hides its chat button when only Discord quick view is configured', async ({ page }) => {
+  await show(page, [bar('b', 0, 0, 12, 1), chat('c', 0, 1, 6, 4)], { discord: { chat: true } });
+  const barBox = page.locator('.w-discord-bar');
+  await expect(barBox.locator('.dcb-name')).toHaveText('Game night');
+  await expect(page.locator('.w-discord-chat .dcq-msg').first()).toContainText('hi from the call');
+  await expect(barBox.locator('.dcb-btn.chat')).toHaveCount(0);
+  const flags = await page.evaluate(async () => {
+    const m = await import('/panel/main.js');
+    const r = await (await fetch(m.API + '/discord')).json();
+    return { chat: r.chat, chatTab: r.chatTab };
+  });
+  expect(flags).toEqual({ chat: true, chatTab: false });
+
+  // Once a Discord widget is present on an enabled page, the bar shows its chat button.
+  await show(page, [bar('b', 0, 0, 12, 1), chat('c', 0, 1, 6, 4)], {
+    discord: { chat: true },
+    more: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w: 12, h: 6, options: {} }] }],
+  });
+  await expect(barBox.locator('.dcb-btn.chat')).toBeVisible();
+});
+
+test('Discord ping ticker hides non-empty notification bodies when text is off', async ({ page }) => {
+  const fixedTs = Date.now() - 60_000;
+  await mockDiscordAcrossReloads(page, {
+    discord: {
+      enabled: true, share: false, shareState: false, chat: false, chatTab: false, chatUnread: false,
+      control: false, joinControl: false, widgetControl: false, chatControl: false,
+      snapshot: {
+        connected: true, error: null, user: 'demo', muted: false, deafened: false,
+        channelId: null, channelName: null, channelKind: null, members: [], channels: [],
+        notifications: [
+          { ts: fixedTs, title: 'Ada', body: 'secret DM body' },
+          { ts: fixedTs - 30_000, title: 'Linus (#general, Friends)', body: '@demo secret mention body' },
+        ],
+      },
+    },
+  });
+
+  await show(page, [pings('p', 0, 0, 12, 1, { autoHide: false })]);
+  const box = page.locator('.w-discord-pings');
+  await expect(box.locator('.dcp-who')).toHaveText('Ada');
+  await expect(box.locator('.dcp-msg')).toHaveCount(0);
+  await expect(box).not.toContainText('secret DM body');
+
+  await box.locator('.dcp-btn:not(.dcp-clear)').click();
+  await expect(box.locator('.dcp-who')).toHaveText('Linus');
+  await expect(box.locator('.dcp-where')).toHaveText('#general');
+  await expect(box.locator('.dcp-msg')).toHaveCount(0);
+  await expect(box).not.toContainText('secret mention body');
 });
 
 test('both widgets stay within their bounds at compact sizes', async ({ page }) => {

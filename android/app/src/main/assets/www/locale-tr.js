@@ -1311,9 +1311,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Start configured Plex playlists on a Plex player.": "Yapılandırılmış Plex çalma listelerini bir Plex oynatıcısında başlatır.",
       "Plex playlists (none ticked = all)": "Plex çalma listeleri (hiçbiri işaretli değil = hepsi)",
       "Allow opening the channel in Discord from the phone": "Kanalın telefondan Discord'da açılmasına izin ver",
-      "Discord quick view": "Discord Hızlı Bakış",
+      "Discord quick view": "Discord hızlı bakış",
       "Recent messages from the active voice channel or the chat chosen in the Discord widget at a glance, with optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Aktif ses kanalından veya Discord bileşeninde seçilen sohbetten son mesajları bir bakışta gösterir, isteğe bağlı Discord'da aç düğmesi sunar (PC'de Discord uygulaması ve Discord sohbetinin açık olması gerekir).",
-      "Discord ping ticker": "Discord Bildirim Şeridi",
+      "Discord ping ticker": "Discord bildirim şeridi",
       "A compact cycling ticker bar for recent Discord DMs and mentions, with next and clear controls (needs the Discord app on the PC).": "Yakın tarihli Discord direkt mesajları ve bahsetmeleri arasında dönen kompakt şerit; sonraki ve temizle düğmeleriyle (PC'de Discord uygulaması gerekir).",
       "Hide when there are no recent pings (the widgets next to it take its place)": "Yakın tarihli bildirim yokken gizle (yanındaki bileşenler yerini alır)"
     },

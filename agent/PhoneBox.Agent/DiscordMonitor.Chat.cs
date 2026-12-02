@@ -38,6 +38,10 @@ public sealed partial class DiscordMonitor
     internal static bool ChatWanted(AgentConfig cfg) =>
         cfg.Discord is { Enabled: true, Chat: true } && cfg.Widgets(enabledPagesOnly: true).Any(w => w.Type is "discord" or "discord-chat");
 
+    /// <summary>The bar's chat button opens the Discord widget's chat tab, so it only appears when a Discord widget is on an enabled page.</summary>
+    internal static bool ChatTabWanted(AgentConfig cfg) =>
+        ChatWanted(cfg) && cfg.Widgets(enabledPagesOnly: true).Any(w => w.Type == "discord");
+
     private bool ChatOn => _granted.Contains(ChatScope) && ChatWanted(config.Get());
 
     private void KeepTextChannels(string guildId, IEnumerable<DiscordChannel> text)

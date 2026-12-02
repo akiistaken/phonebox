@@ -1973,9 +1973,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Start configured Plex playlists on a Plex player.": "Memulai daftar putar Plex yang dikonfigurasi pada pemutar Plex.",
       "Plex playlists (none ticked = all)": "Daftar putar Plex (tidak ada yang dicentang = semua)",
       "Allow opening the channel in Discord from the phone": "Izinkan membuka saluran di Discord dari ponsel",
-      "Discord quick view": "Tampilan Cepat Discord",
+      "Discord quick view": "Tampilan cepat Discord",
       "Recent messages from the active voice channel or the chat chosen in the Discord widget at a glance, with optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Pesan terbaru dari saluran suara aktif atau obrolan yang dipilih di widget Discord secara sekilas, dengan opsi Buka di Discord (memerlukan aplikasi Discord di PC dan obrolan Discord aktif).",
-      "Discord ping ticker": "Ticker Ping Discord",
+      "Discord ping ticker": "Ticker ping Discord",
       "A compact cycling ticker bar for recent Discord DMs and mentions, with next and clear controls (needs the Discord app on the PC).": "Bilah ringkas yang berganti antara DM dan sebutan Discord terbaru, dengan tombol berikutnya dan bersihkan (memerlukan aplikasi Discord di PC).",
       "Hide when there are no recent pings (the widgets next to it take its place)": "Sembunyikan saat tidak ada pemberitahuan terbaru (widget di sebelahnya mengambil tempatnya)"
     },

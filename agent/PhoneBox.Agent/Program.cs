@@ -822,6 +822,7 @@ app.MapGet("/api/discord", (DiscordMonitor dc, ConfigStore cfg) => Results.Json(
     widgetControl = DiscordMonitor.WidgetControl(cfg.Get()),
     chatControl = DiscordMonitor.ChatOpenControl(cfg.Get()),
     chat = DiscordMonitor.ChatWanted(cfg.Get()),
+    chatTab = DiscordMonitor.ChatTabWanted(cfg.Get()),
     chatUnread = dc.ChatUnread(),
 }));
 // Screen share (its own switch, off by default): the state, and the running apps (names only) while
