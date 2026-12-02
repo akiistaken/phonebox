@@ -76,7 +76,7 @@ test('Discord quick view follows the chosen channel without a picker, peeks with
   await box.locator('.dcq-clear').click();
   await expect(box.locator('.dcq-msg.read')).toHaveCount(2);
   await expect(box.locator('.dcq-clear')).toHaveCount(0);
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('dc-chat-clear:c') || 'null'));
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('dc-chat-clear:home:c') || 'null'));
   expect(stored && stored.t1).toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });
@@ -250,6 +250,44 @@ test('Discord ping ticker persists clear state across reload for both visible an
   await page.waitForTimeout(600);
   await expect(box).toBeHidden();
   expect(await area(page, 'below')).toBe('1 / 1 / span 6 / span 12');
+});
+
+test('clear state is isolated per page when two pages reuse the same widget ID', async ({ page }) => {
+  const fixedTs = Date.now() - 90_000;
+  await mockDiscordAcrossReloads(page, {
+    discord: {
+      enabled: true, share: false, shareState: false, chat: false, chatUnread: false,
+      control: false, joinControl: false, widgetControl: false, chatControl: false,
+      snapshot: {
+        connected: true, error: null, user: 'demo', muted: false, deafened: false,
+        channelId: null, channelName: null, channelKind: null, members: [], channels: [],
+        notifications: [{ ts: fixedTs, title: 'Ada', body: '' }],
+      },
+    },
+  });
+  await page.goto('/panel/');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('pb-demo-config', JSON.stringify({
+      night: { enabled: false }, rules: [], shortcuts: [], discord: { chat: false },
+      pages: [
+        { id: 'page-a', title: 'Page A', enabled: true, widgets: [{ id: 'discord-pings', type: 'discord-pings', x: 0, y: 0, w: 12, h: 1, options: { autoHide: false } }] },
+        { id: 'page-b', title: 'Page B', enabled: true, widgets: [{ id: 'discord-pings', type: 'discord-pings', x: 0, y: 0, w: 12, h: 1, options: { autoHide: false } }] },
+      ],
+    }));
+  });
+  await page.reload();
+
+  const first = page.locator('.page').nth(0).locator('.w-discord-pings');
+  const second = page.locator('.page').nth(1).locator('.w-discord-pings');
+  await expect(first.locator('.dcp-who')).toHaveText('Ada');
+  await first.locator('.dcp-clear').click();
+  await expect(first.locator('.dcp-quiet')).toBeVisible();
+
+  await page.reload();
+  await expect(first.locator('.dcp-quiet')).toBeVisible({ timeout: 5000 });
+  await page.evaluate(async () => (await import('/panel/main.js')).goPage(1, true));
+  await expect(second.locator('.dcp-who')).toHaveText('Ada', { timeout: 5000 });
 });
 
 test('Discord ping ticker drops stale pings, uses localized DM badge, ignores non-word @, and keeps text visible with long names', async ({ page }) => {

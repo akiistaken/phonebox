@@ -876,8 +876,10 @@ const dcParseNote = (n, me) => {
   return { id: `${ts}:${title}`, author, channel, text: body, ts, mention };
 };
 
-// Per-widget clear timestamps kept in localStorage (skipped in live preview, guarded against storage errors).
-const dcStoreKey = (prefix, w) => (!PREVIEW && w?.id ? `${prefix}:${w.id}` : null);
+// Per-widget clear timestamps kept in localStorage, page-qualified so identical widget IDs on different pages never collide.
+const dcStoreKey = (prefix, page, w) => (!PREVIEW && w?.id
+  ? `${prefix}:${encodeURIComponent(page?.id || '')}:${encodeURIComponent(w.id)}`
+  : null);
 const dcReadClear = (key) => {
   if (!key) return null;
   try {
@@ -895,7 +897,7 @@ const dcWriteClear = (key, val) => {
 W['discord-chat'] = {
   needs: ['tick', 'fast'],
   create(box, { page, w }) {
-    const storeKey = dcStoreKey('dc-chat-clear', w);
+    const storeKey = dcStoreKey('dc-chat-clear', page, w);
     const savedMap = dcReadClear(storeKey);
     const clearedByChan = savedMap && typeof savedMap === 'object' ? { ...savedMap } : {};
     let data = null, chat = null, lastKey = '';
@@ -1065,7 +1067,7 @@ const PING_MAX_AGE = 4 * 3600_000;
 W['discord-pings'] = {
   needs: ['tick', 'fast'],
   create(box, { o, page, reflow, w }) {
-    const storeKey = dcStoreKey('dc-pings-clear', w);
+    const storeKey = dcStoreKey('dc-pings-clear', page, w);
     const saved = dcReadClear(storeKey);
     let data = null, lastKey = '', idx = 0, clearedAt = Number(saved?.ts) || 0, lastCycle = Date.now(), destroyed = false;
     const clearedIds = new Set(Array.isArray(saved?.ids) ? saved.ids : []);
