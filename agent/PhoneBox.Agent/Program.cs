@@ -832,8 +832,8 @@ app.MapPost("/api/discord/share/{action}", async (string action, int? pid, Disco
 // Chat (read-only, Settings › General › Discord › chat, off by default): the chosen channel's last messages, the servers
 // or, for the phone's channel picker (?picker=true), no messages but the text channels of ?guild=. Only while the setting
 // is on and a Discord widget is on an enabled page; message text comes from memory only.
-app.MapGet("/api/discord/chat", async (string? guild, bool? picker, DiscordMonitor dc, CancellationToken ct) =>
-    Results.Json(await dc.ChatAsync(guild, picker == true, ct)));
+app.MapGet("/api/discord/chat", async (string? guild, bool? picker, bool? peek, DiscordMonitor dc, CancellationToken ct) =>
+    Results.Json(await dc.ChatAsync(guild, picker == true, ct, peek == true)));
 app.MapPost("/api/discord/chat/choose", (string? channel, DiscordMonitor dc) =>
     dc.ChatChoose(channel) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 app.MapPost("/api/discord/chat/open", async (DiscordMonitor dc) =>

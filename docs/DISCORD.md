@@ -40,7 +40,7 @@ Add a **Discord** widget to a page in the editor. Options:
 | Option | Meaning |
 |---|---|
 | Channels | Show your servers as tiles; tap one to see and join its voice channels |
-| Notifications | Show recent Discord notifications. PhoneBox only asks Discord for them, and only sends them to the phone, while a Discord widget with this option on or a **Discord Ping Ticker** (`discord-pings`) is on an enabled page; remove the Ping Ticker (or disable its page) and turn **Notifications** off on any Discord widget to stop the subscription |
+| Notifications | Show recent Discord notifications. PhoneBox only asks Discord for them, and only sends them to the phone, while a Discord widget with this option on or a **Discord ping ticker** (`discord-pings`) is on an enabled page; remove the ping ticker (or disable its page) and turn **Notifications** off on any Discord widget to stop the subscription |
 | Control | Allow mute, deafen, switching between voice activity and push to talk, leave and join from the phone. **Off by default** |
 | Layout | **Servers and their channels in a list** (the default) or **Side by side**, made for a tablet or a large widget |
 
@@ -79,17 +79,22 @@ live preview, nor as a Smart Stack card (a stack has no rows to give away).
 
 Its own **Control** option (off by default) allows **mute, deafen and leave**, and stopping a screen share, nothing
 else: joining, the input mode, starting a share, the app list and the chat stay with the Discord widget's own
-**Control** (**Open in Discord** is also allowed by a **Discord Quick View** widget's own **Control**).
+**Control** (**Open in Discord** is also allowed by a **Discord quick view** widget's own **Control**).
 
-### Quick View and Ping Ticker
+### Quick view and ping ticker
 
-- **Discord Quick View** (`discord-chat`) shows the newest messages from the active voice channel or any picked text
-  channel at a glance (needs **Show Discord chat** on in **Settings › General › Discord**), with local mark-read and
-  an optional **Allow opening the channel in Discord from the phone** toggle (off by default; allows **Open in Discord**
-  only, never voice or screen-share actions).
-- **Discord Ping Ticker** (`discord-pings`) is a compact bar that cycles through unread Discord DMs and mentions from
-  Discord's local notifications, with next and mark-read controls and an optional **Hide when there are no unread pings**
-  toggle that lets adjacent widgets take its row when quiet.
+- **Discord quick view** (`discord-chat`) is a read-only glance view that follows the chat chosen in the **Discord**
+  widget (or your active voice channel / DM or group call when no text channel is chosen; needs **Show Discord chat**
+  on in **Settings › General › Discord**). While its page is on screen it polls every 5 seconds without marking the
+  channel seen on the agent (so the 💬 dot on the Discord widget and bar still lights for new messages), dims read
+  messages locally per widget (persisted in panel storage), and offers an optional **Allow opening the channel in
+  Discord from the phone** toggle (off by default; allows **Open in Discord** only, never voice or screen-share
+  actions).
+- **Discord ping ticker** (`discord-pings`) is a compact bar that cycles through recent Discord DMs and mentions from
+  Discord's local notifications (pings older than 4 hours are dropped), with next and clear controls (the clear
+  timestamp is saved per widget in panel storage). Message text is hidden by default — only the author and channel are
+  shown unless **Show message text** is turned on. An optional **Hide when there are no recent pings** toggle hides the
+  bar after a 3-second grace period so adjacent widgets can take its row when quiet.
 
 ### Controlling Discord without the widget
 
@@ -156,21 +161,24 @@ own **Control** on, which learns only *whether* you share, never the apps or the
 ## Chat (read-only)
 
 **Settings › General › Discord › Show Discord chat** (off by default) adds a 💬 button to the widget and enables
-**Discord Quick View** (`discord-chat`). It shows the
-text chat of the voice channel you are in, or a text channel you pick from your servers, and a red dot when a channel
-you opened on the phone has a message from someone else you haven't seen. The phone cannot write: **Open in Discord**
-(needs the **Control** option of a Discord or Discord Quick View widget on an enabled page; `discord.allowControl` is not enough) only shows
-that channel in the Discord app on the computer.
+**Discord quick view** (`discord-chat`). It shows the
+text chat of the voice channel you are in, or a text channel you pick from your servers in the Discord widget, and a
+red dot when a channel you opened on the phone has a message from someone else you haven't seen. The phone cannot
+write: **Open in Discord** (needs the **Control** option of a Discord or Discord quick view widget on an enabled page;
+`discord.allowControl` is not enough) only shows that channel in the Discord app on the computer.
 
 - Turning it on asks Discord for one more permission, `messages.read`, so **Discord asks you to approve PhoneBox again**
   (the widget waits for your answer; an approval that isn't answered times out after two minutes). If you decline,
   PhoneBox goes on with the permissions it had, or asks for the base ones when it had none, and only the chat stays off.
   To be asked again, turn the setting off and on.
-- The agent reads a channel only while the chat is open on the phone (the last 30 messages), and follows new messages
-  for at most 25 channels you opened. Listing the channels to pick from reads no messages. Message text is kept in memory
-  only: never written to a file or the log, and dropped when the connection to Discord ends or the setting is turned off,
-  when Discord is also told to stop sending it.
-- The chat answers only while a Discord or Discord Quick View widget is on an enabled page.
+- In the **Discord** widget, the agent reads a channel only while the chat tab is open on the phone (the last 30
+  messages), and follows new messages for at most 25 channels you opened. Listing the channels to pick from reads no
+  messages. While a **Discord quick view** widget is on screen, it polls the active chat (the channel chosen in the
+  Discord widget, or your active voice channel / DM or group call) every 5 seconds without opening the chat tab, which
+  subscribes the agent to that channel's messages while it is shown. Message text is kept in memory only: never written
+  to a file or the log, and dropped when the connection to Discord ends or the setting is turned off, when Discord is
+  also told to stop sending it.
+- The chat answers only while a Discord or Discord quick view widget is on an enabled page.
 
 ## What is requested
 

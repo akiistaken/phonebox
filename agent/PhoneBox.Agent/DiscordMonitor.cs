@@ -57,6 +57,12 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
         cfg.Widgets(enabledPagesOnly: true).Any(w =>
             (w.Type == "discord" && w.Bool("notifications") != false) || w.Type == "discord-pings");
 
+    /// <summary>Whether notification message text may leave the computer: off for Discord ping ticker unless its Show message text option is on.</summary>
+    internal static bool NotificationTextWanted(AgentConfig cfg) =>
+        cfg.Widgets(enabledPagesOnly: true).Any(w =>
+            (w.Type == "discord" && w.Bool("notifications") != false) ||
+            (w.Type == "discord-pings" && w.Bool("text") == true));
+
     /// <summary>
     /// The subscription follows the settings once per pass; this also checks the settings right now, so turning
     /// notifications, the widget's page or Discord off hides their text at once instead of after the current pass.
@@ -65,13 +71,18 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
 
     public DiscordSnapshot Snapshot()
     {
-        var wanted = NotesNow();
+        var cfg = config.Get();
+        var wanted = _notesWanted && cfg.Discord.Enabled && NotificationsWanted(cfg);
+        var withText = wanted && NotificationTextWanted(cfg);
         lock (_lock)
         {
             var s = _snap;
             var members = _speaking.Count == 0 || s.ChannelId != _speakingChannel ? s.Members
                 : [.. s.Members.Select(m => _speaking.Contains(m.Id) ? m with { Speaking = true } : m)];
-            return s with { Members = members, Notifications = wanted ? [.. _notes] : [] };
+            IReadOnlyList<DiscordNotification> notes = !wanted ? []
+                : withText ? [.. _notes]
+                : [.. _notes.Select(n => n with { Body = "" })];
+            return s with { Members = members, Notifications = notes };
         }
     }
 
