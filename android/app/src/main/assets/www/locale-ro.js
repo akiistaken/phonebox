@@ -1202,7 +1202,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Golește",
       "s.idx.on": "Pornit",
       "s.idx.off": "Oprit",
-      "s.idx.unset": "Nesetat"
+      "s.idx.unset": "Nesetat",
+      "w.discord.allClear": "Totul este citit · nicio notificare necitită",
+      "w.discord.markRead": "Marchează ca citit",
+      "w.discord.nextPing": "Notificarea următoare",
+      "w.discord.unread": "{n} necitite"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1960,7 +1964,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Pagini (niciuna bifată = toate)",
       "Plex playlists": "Playlisturi Plex",
       "Start configured Plex playlists on a Plex player.": "Pornește playlisturile Plex configurate pe un player Plex.",
-      "Plex playlists (none ticked = all)": "Playlisturi Plex (niciunul bifat = toate)"
+      "Plex playlists (none ticked = all)": "Playlisturi Plex (niciunul bifat = toate)",
+      "Discord Quick View": "Previzualizare rapidă Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Mesaje recente dintr-un canal Discord dintr-o privire, cu selector de canal și opțiune Deschide în Discord (necesită aplicația Discord pe PC și chatul Discord activat).",
+      "Allow opening the channel in Discord from the phone": "Permite deschiderea canalului în Discord de pe telefon",
+      "Discord Ping Ticker": "Bandă de notificări Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Bandă compactă rotativă pentru mesaje directe și mențiuni Discord necitite, cu butoane următor și marchează ca citit (necesită aplicația Discord pe PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ascunde când nu există notificări necitite (widgeturile vecine îi iau locul)"
     },
     "panel": {
       "Last message": "Ultimul mesaj",

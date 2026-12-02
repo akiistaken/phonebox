@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "지우기",
       "s.idx.on": "켜짐",
       "s.idx.off": "꺼짐",
-      "s.idx.unset": "설정 안 됨"
+      "s.idx.unset": "설정 안 됨",
+      "w.discord.allClear": "모두 확인함 · 읽지 않은 알림 없음",
+      "w.discord.markRead": "읽음으로 표시",
+      "w.discord.nextPing": "다음 알림",
+      "w.discord.unread": "읽지 않음 {n}"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "페이지(선택 안 함 = 전체)",
       "Plex playlists": "Plex 재생목록",
       "Start configured Plex playlists on a Plex player.": "설정한 Plex 재생목록을 Plex 플레이어에서 시작합니다.",
-      "Plex playlists (none ticked = all)": "Plex 재생목록 (선택 안 함 = 전체)"
+      "Plex playlists (none ticked = all)": "Plex 재생목록 (선택 안 함 = 전체)",
+      "Discord Quick View": "Discord 빠른 보기",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Discord 채널의 최근 메시지를 한눈에 확인하며 채널 선택기와 선택적 Discord 에서 열기를 제공합니다 (PC의 Discord 앱과 채팅 표시 설정 필요).",
+      "Allow opening the channel in Discord from the phone": "휴대전화에서 Discord 채널 열기 허용",
+      "Discord Ping Ticker": "Discord 알림 티커",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "읽지 않은 Discord DM과 멘션을 순환 표시하는 슬림 바로 다음 및 읽음 표시 버튼을 제공합니다 (PC의 Discord 앱 필요).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "읽지 않은 알림이 없을 때 숨기기 (옆 위젯이 자리를 채웁니다)"
     },
     "panel": {
       "Last message": "마지막 메시지",

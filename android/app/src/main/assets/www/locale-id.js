@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Bersihkan",
       "s.idx.on": "Aktif",
       "s.idx.off": "Nonaktif",
-      "s.idx.unset": "Belum diatur"
+      "s.idx.unset": "Belum diatur",
+      "w.discord.allClear": "Semua terbaca · tidak ada ping belum dibaca",
+      "w.discord.markRead": "Tandai sudah dibaca",
+      "w.discord.nextPing": "Ping berikutnya",
+      "w.discord.unread": "{n} belum dibaca"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Halaman (tidak ada yang dicentang = semua)",
       "Plex playlists": "Daftar putar Plex",
       "Start configured Plex playlists on a Plex player.": "Memulai daftar putar Plex yang dikonfigurasi pada pemutar Plex.",
-      "Plex playlists (none ticked = all)": "Daftar putar Plex (tidak ada yang dicentang = semua)"
+      "Plex playlists (none ticked = all)": "Daftar putar Plex (tidak ada yang dicentang = semua)",
+      "Discord Quick View": "Tampilan Cepat Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Pesan terbaru dari saluran Discord secara sekilas, dengan pemilih saluran dan opsi Buka di Discord (perlu aplikasi Discord di PC dan obrolan Discord aktif).",
+      "Allow opening the channel in Discord from the phone": "Izinkan membuka saluran di Discord dari ponsel",
+      "Discord Ping Ticker": "Ticker Ping Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Bilah ringkas bergantian untuk DM dan sebutan Discord yang belum dibaca, dengan tombol berikutnya dan tandai dibaca (perlu aplikasi Discord di PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Sembunyikan saat tidak ada ping belum dibaca (widget di sebelahnya mengambil tempatnya)"
     },
     "panel": {
       "Last message": "Pesan terakhir",

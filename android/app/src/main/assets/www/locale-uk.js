@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Очистити",
       "s.idx.on": "Увімкнено",
       "s.idx.off": "Вимкнено",
-      "s.idx.unset": "Не задано"
+      "s.idx.unset": "Не задано",
+      "w.discord.allClear": "Усе прочитано · немає непрочитаних сповіщень",
+      "w.discord.markRead": "Позначити прочитаним",
+      "w.discord.nextPing": "Наступне сповіщення",
+      "w.discord.unread": "{n} непрочит."
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Сторінки (нічого не позначено = усі)",
       "Plex playlists": "Плейлисти Plex",
       "Start configured Plex playlists on a Plex player.": "Запускає налаштовані плейлисти Plex у програвачі Plex.",
-      "Plex playlists (none ticked = all)": "Плейлисти Plex (нічого не позначено = усі)"
+      "Plex playlists (none ticked = all)": "Плейлисти Plex (нічого не позначено = усі)",
+      "Discord Quick View": "Швидкий перегляд Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Останні повідомлення каналу Discord з одного погляду, з вибором каналу та опцією «Відкрити в Discord» (потрібен застосунок Discord на ПК і ввімкнений чат Discord).",
+      "Allow opening the channel in Discord from the phone": "Дозволити відкриття каналу в Discord з телефона",
+      "Discord Ping Ticker": "Стрічка сповіщень Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Компактна смуга з перемиканням непрочитаних приватних повідомлень і згадок Discord, кнопками «Далі» та «Прочитано» (потрібен застосунок Discord на ПК).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ховати, коли немає непрочитаних сповіщень (сусідні віджети займуть її місце)"
     },
     "panel": {
       "Last message": "Останнє повідомлення",

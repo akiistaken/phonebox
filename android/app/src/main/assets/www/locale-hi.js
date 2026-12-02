@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "साफ़ करें",
       "s.idx.on": "चालू",
       "s.idx.off": "बंद",
-      "s.idx.unset": "सेट नहीं"
+      "s.idx.unset": "सेट नहीं",
+      "w.discord.allClear": "सब पढ़ लिया · कोई अपठित सूचना नहीं",
+      "w.discord.markRead": "पढ़ा हुआ चिह्नित करें",
+      "w.discord.nextPing": "अगली सूचना",
+      "w.discord.unread": "{n} अपठित"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "पृष्ठ (कोई न चुना हो = सभी)",
       "Plex playlists": "Plex प्लेलिस्ट",
       "Start configured Plex playlists on a Plex player.": "Plex प्लेयर पर कॉन्फ़िगर की गई Plex प्लेलिस्ट शुरू करें।",
-      "Plex playlists (none ticked = all)": "Plex प्लेलिस्ट (कोई चयनित नहीं = सभी)"
+      "Plex playlists (none ticked = all)": "Plex प्लेलिस्ट (कोई चयनित नहीं = सभी)",
+      "Discord Quick View": "Discord त्वरित दृश्य",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Discord चैनल के हाल के संदेश एक नज़र में देखें, चैनल चयनकर्ता और वैकल्पिक Discord में खोलें बटन के साथ (पीसी पर Discord ऐप और चैट चालू होना आवश्यक है)।",
+      "Allow opening the channel in Discord from the phone": "फ़ोन से Discord में चैनल खोलने की अनुमति दें",
+      "Discord Ping Ticker": "Discord पिंग टिकर",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "अपठित Discord डीएम और उल्लेखों के लिए कॉम्पैक्ट पट्टी, अगला और पढ़ा हुआ बटन के साथ (पीसी पर Discord ऐप आवश्यक है)।",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "कोई अपठित सूचना न होने पर छिपाएँ (पास के विजेट इसकी जगह ले लेंगे)"
     },
     "panel": {
       "Last message": "आख़िरी संदेश",

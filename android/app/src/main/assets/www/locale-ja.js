@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "クリア",
       "s.idx.on": "オン",
       "s.idx.off": "オフ",
-      "s.idx.unset": "未設定"
+      "s.idx.unset": "未設定",
+      "w.discord.allClear": "すべて確認済み · 未読の通知はありません",
+      "w.discord.markRead": "既読にする",
+      "w.discord.nextPing": "次の通知",
+      "w.discord.unread": "未読 {n} 件"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "ページ（未選択 = すべて）",
       "Plex playlists": "Plex プレイリスト",
       "Start configured Plex playlists on a Plex player.": "設定済みの Plex プレイリストを Plex プレーヤーで再生します。",
-      "Plex playlists (none ticked = all)": "Plex プレイリスト（未選択 = すべて）"
+      "Plex playlists (none ticked = all)": "Plex プレイリスト（未選択 = すべて）",
+      "Discord Quick View": "Discord クイックビュー",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Discord チャンネルの最新メッセージを一目で確認。チャンネル切替と任意の Discord で開くボタン付き（PC の Discord アプリとチャット表示の有効化が必要）。",
+      "Allow opening the channel in Discord from the phone": "スマートフォンから Discord でチャンネルを開くことを許可",
+      "Discord Ping Ticker": "Discord 通知ティッカー",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "未読の Discord DM やメンションを順番に表示するコンパクトバー。次へ・既読ボタン付き（PC の Discord アプリが必要）。",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "未読の通知がないときは非表示にする（周囲のウィジェットがスペースを使います）"
     },
     "panel": {
       "Last message": "最後のメッセージ",

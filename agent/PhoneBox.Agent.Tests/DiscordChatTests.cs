@@ -16,11 +16,11 @@ public sealed class DiscordChatTests : IDisposable
     public void Dispose() { try { Directory.Delete(_dir, recursive: true); } catch { } }
 
     private ConfigStore Store(bool chat, bool control = true, bool pageEnabled = true, bool widget = true, bool? notifications = null,
-        bool allowControl = false, string secret = "s")
+        bool allowControl = false, string secret = "s", string widgetType = "discord")
     {
         var options = new Dictionary<string, object> { ["control"] = control };
         if (notifications is { } n) options["notifications"] = n;
-        object[] widgets = widget ? [new { id = "d", type = "discord", x = 0, y = 0, w = 4, h = 5, options }] : [];
+        object[] widgets = widget ? [new { id = "d", type = widgetType, x = 0, y = 0, w = 4, h = 5, options }] : [];
         File.WriteAllText(ConfigPath, JsonSerializer.Serialize(new
         {
             discord = new { enabled = true, clientId = "1", clientSecret = secret, chat, allowControl },
@@ -90,6 +90,35 @@ public sealed class DiscordChatTests : IDisposable
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: false).Get()));
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: true, widget: false).Get()));
         Assert.False(DiscordMonitor.ChatWanted(Store(chat: true, pageEnabled: false).Get()));
+    }
+
+    [Fact]
+    public void Quick_view_wants_chat_and_its_control_only_opens_chat()
+    {
+        var cfg = Store(chat: true, control: true, widgetType: "discord-chat").Get();
+        Assert.True(DiscordMonitor.ChatWanted(cfg));
+        Assert.True(DiscordMonitor.ChatOpenControl(cfg));
+        Assert.False(DiscordMonitor.NotificationsWanted(cfg));
+        Assert.False(DiscordMonitor.WidgetControl(cfg));
+        Assert.False(DiscordMonitor.ControlAllowed(cfg));
+        Assert.False(DiscordMonitor.ShareWanted(cfg));
+
+        Assert.False(DiscordMonitor.ChatWanted(Store(chat: false, control: true, widgetType: "discord-chat").Get()));
+        Assert.False(DiscordMonitor.ChatOpenControl(Store(chat: true, control: false, widgetType: "discord-chat").Get()));
+        Assert.False(DiscordMonitor.ChatWanted(Store(chat: true, control: true, pageEnabled: false, widgetType: "discord-chat").Get()));
+        Assert.False(DiscordMonitor.ChatOpenControl(Store(chat: true, control: true, pageEnabled: false, widgetType: "discord-chat").Get()));
+    }
+
+    [Fact]
+    public void Ping_ticker_wants_notifications_only_on_an_enabled_page()
+    {
+        var cfg = Store(chat: true, control: true, widgetType: "discord-pings").Get();
+        Assert.True(DiscordMonitor.NotificationsWanted(cfg));
+        Assert.False(DiscordMonitor.ChatWanted(cfg));
+        Assert.False(DiscordMonitor.ChatOpenControl(cfg));
+        Assert.False(DiscordMonitor.ControlAllowed(cfg));
+        Assert.False(DiscordMonitor.ShareWanted(cfg));
+        Assert.False(DiscordMonitor.NotificationsWanted(Store(chat: true, pageEnabled: false, widgetType: "discord-pings").Get()));
     }
 
     // ---- over a pipe that stands in for Discord ----

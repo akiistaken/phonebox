@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "ล้าง",
       "s.idx.on": "เปิด",
       "s.idx.off": "ปิด",
-      "s.idx.unset": "ยังไม่ตั้งค่า"
+      "s.idx.unset": "ยังไม่ตั้งค่า",
+      "w.discord.allClear": "อ่านครบแล้ว · ไม่มีการแจ้งเตือนที่ยังไม่อ่าน",
+      "w.discord.markRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+      "w.discord.nextPing": "การแจ้งเตือนถัดไป",
+      "w.discord.unread": "ยังไม่อ่าน {n}"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "หน้า (ไม่เลือกเลย = ทั้งหมด)",
       "Plex playlists": "เพลย์ลิสต์ Plex",
       "Start configured Plex playlists on a Plex player.": "เริ่มเพลย์ลิสต์ Plex ที่กำหนดไว้บนเครื่องเล่น Plex",
-      "Plex playlists (none ticked = all)": "เพลย์ลิสต์ Plex (ไม่เลือกเลย = ทั้งหมด)"
+      "Plex playlists (none ticked = all)": "เพลย์ลิสต์ Plex (ไม่เลือกเลย = ทั้งหมด)",
+      "Discord Quick View": "มุมมองด่วน Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "ดูข้อความล่าสุดจากช่อง Discord ได้ทันที พร้อมตัวเลือกช่องและปุ่มเปิดใน Discord เสริม (ต้องมีแอป Discord บนพีซีและเปิดแชท Discord)",
+      "Allow opening the channel in Discord from the phone": "อนุญาตให้เปิดช่องใน Discord จากโทรศัพท์",
+      "Discord Ping Ticker": "แถบแจ้งเตือน Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "แถบกะทัดรัดสลับแสดงข้อความส่วนตัวและการกล่าวถึง Discord ที่ยังไม่อ่าน พร้อมปุ่มถัดไปและอ่านแล้ว (ต้องมีแอป Discord บนพีซี)",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "ซ่อนเมื่อไม่มีการแจ้งเตือนที่ยังไม่อ่าน (วิดเจ็ตข้างเคียงจะขยายมาแทนที่)"
     },
     "panel": {
       "Last message": "ข้อความล่าสุด",

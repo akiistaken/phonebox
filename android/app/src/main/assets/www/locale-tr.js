@@ -560,7 +560,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Temizle",
       "s.idx.on": "Açık",
       "s.idx.off": "Kapalı",
-      "s.idx.unset": "Ayarlanmadı"
+      "s.idx.unset": "Ayarlanmadı",
+      "w.discord.allClear": "Her şey temiz · okunmamış bildirim yok",
+      "w.discord.markRead": "Okundu işaretle",
+      "w.discord.nextPing": "Sonraki bildirim",
+      "w.discord.unread": "{n} okunmamış"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1303,7 +1307,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Sayfalar (hiçbiri işaretli değilse = tümü)",
       "Plex playlists": "Plex çalma listeleri",
       "Start configured Plex playlists on a Plex player.": "Yapılandırılmış Plex çalma listelerini bir Plex oynatıcısında başlatır.",
-      "Plex playlists (none ticked = all)": "Plex çalma listeleri (hiçbiri işaretli değil = hepsi)"
+      "Plex playlists (none ticked = all)": "Plex çalma listeleri (hiçbiri işaretli değil = hepsi)",
+      "Discord Quick View": "Discord Hızlı Bakış",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Bir Discord kanalındaki son mesajlara tek bakışta göz atın; kanal seçici ve isteğe bağlı Discord'da aç düğmesi içerir (PC'de Discord uygulaması ve Discord sohbetini göster ayarı gerekir).",
+      "Allow opening the channel in Discord from the phone": "Kanalın telefondan Discord'da açılmasına izin ver",
+      "Discord Ping Ticker": "Discord Bildirim Şeridi",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Okunmamış Discord DM'leri ve bahsetmeleri için sonraki ve okundu işaretle düğmeli kompakt akan şerit (PC'de Discord uygulaması gerekir).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Okunmamış bildirim yokken gizle (yanındaki araçlar yerini alır)"
     },
     "panel": {
       "Last message": "Son ileti",

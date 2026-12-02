@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "清除",
       "s.idx.on": "開啟",
       "s.idx.off": "關閉",
-      "s.idx.unset": "未設定"
+      "s.idx.unset": "未設定",
+      "w.discord.allClear": "全部已讀 · 沒有未讀提醒",
+      "w.discord.markRead": "標記為已讀",
+      "w.discord.nextPing": "下一則提醒",
+      "w.discord.unread": "{n} 則未讀"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1965,7 +1969,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "頁面（未勾選 = 全部）",
       "Plex playlists": "Plex 播放清單",
       "Start configured Plex playlists on a Plex player.": "在 Plex 播放器上啟動已設定的 Plex 播放清單。",
-      "Plex playlists (none ticked = all)": "Plex 播放清單（未勾選 = 全部）"
+      "Plex playlists (none ticked = all)": "Plex 播放清單（未勾選 = 全部）",
+      "Discord Quick View": "Discord 快速檢視",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "一眼掌握 Discord 頻道的最新訊息，內建頻道選擇器與選用的在 Discord 中開啟（需要電腦上的 Discord 應用程式並開啟 Discord 聊天）。",
+      "Allow opening the channel in Discord from the phone": "允許從手機在 Discord 中開啟該頻道",
+      "Discord Ping Ticker": "Discord 提醒跑馬燈",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "輪播未讀 Discord 私訊與提及的精巧橫條，附下一則與標記已讀按鈕（需要電腦上的 Discord 應用程式）。",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "沒有未讀提醒時隱藏（相鄰小工具會填補其空間）"
     },
     "panel": {
       "Last message": "最後一則訊息",

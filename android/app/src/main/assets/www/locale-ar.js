@@ -1207,7 +1207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "مسح",
       "s.idx.on": "مفعّل",
       "s.idx.off": "متوقف",
-      "s.idx.unset": "غير محدد"
+      "s.idx.unset": "غير محدد",
+      "w.discord.allClear": "تمت قراءة الكل · لا توجد تنبيهات غير مقروءة",
+      "w.discord.markRead": "تحديد كمقروء",
+      "w.discord.nextPing": "التنبيه التالي",
+      "w.discord.unread": "{n} غير مقروء"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -2001,7 +2005,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "الصفحات (عدم تحديد أي منها = الكل)",
       "Plex playlists": "قوائم تشغيل Plex",
       "Start configured Plex playlists on a Plex player.": "يبدأ قوائم تشغيل Plex المضبوطة على مشغّل Plex.",
-      "Plex playlists (none ticked = all)": "قوائم تشغيل Plex (دون تحديد = الكل)"
+      "Plex playlists (none ticked = all)": "قوائم تشغيل Plex (دون تحديد = الكل)",
+      "Discord Quick View": "عرض سريع لـ Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "أحدث الرسائل من قناة Discord بلمحة سريعة، مع منتقي القنوات وخيار الفتح في Discord (يتطلب تطبيق Discord على الكمبيوتر وتفعيل دردشة Discord).",
+      "Allow opening the channel in Discord from the phone": "السماح بفتح القناة في Discord من الهاتف",
+      "Discord Ping Ticker": "شريط تنبيهات Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "شريط مدمج يتنقل بين رسائل Discord المباشرة والإشارات غير المقروءة مع زري التالي وتحديد كمقروء (يتطلب تطبيق Discord على الكمبيوتر).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "الإخفاء عند عدم وجود تنبيهات غير مقروءة (تأخذ الأدوات المجاورة مكانه)"
     },
     "panel": {
       "Last message": "آخر رسالة",

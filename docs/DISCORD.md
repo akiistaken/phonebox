@@ -81,6 +81,16 @@ Its own **Control** option (off by default) allows **mute, deafen and leave**, a
 else: joining, the input mode, starting a share, the app list, the chat and **Open in Discord** stay with the Discord
 widget's own **Control**.
 
+### Quick View and Ping Ticker
+
+- **Discord Quick View** (`discord-chat`) shows the newest messages from the active voice channel or any picked text
+  channel at a glance (needs **Show Discord chat** on in **Settings › General › Discord**), with local mark-read and
+  an optional **Allow opening the channel in Discord from the phone** toggle (off by default; allows **Open in Discord**
+  only, never voice or screen-share actions).
+- **Discord Ping Ticker** (`discord-pings`) is a compact bar that cycles through unread Discord DMs and mentions from
+  Discord's local notifications, with next and mark-read controls and an optional **Hide when there are no unread pings**
+  toggle that lets adjacent widgets take its row when quiet.
+
 ### Controlling Discord without the widget
 
 Shortcuts, scripts and custom widgets can use the same actions as the widget's buttons:

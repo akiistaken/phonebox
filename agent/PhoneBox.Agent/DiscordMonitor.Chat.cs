@@ -34,9 +34,9 @@ public sealed partial class DiscordMonitor
     private volatile string? _meId; // your Discord user id: your own messages don't make a new-message dot
     private readonly SemaphoreSlim _chatSub = new(1, 1); // one (un)subscription at a time, so the list matches what Discord was told
 
-    /// <summary>The chat answers only while its setting is on and a Discord widget is on an enabled page.</summary>
+    /// <summary>The chat answers only while its setting is on and a Discord or Discord Quick View widget is on an enabled page.</summary>
     internal static bool ChatWanted(AgentConfig cfg) =>
-        cfg.Discord is { Enabled: true, Chat: true } && cfg.Widgets(enabledPagesOnly: true).Any(w => w.Type == "discord");
+        cfg.Discord is { Enabled: true, Chat: true } && cfg.Widgets(enabledPagesOnly: true).Any(w => w.Type is "discord" or "discord-chat");
 
     private bool ChatOn => _granted.Contains(ChatScope) && ChatWanted(config.Get());
 
@@ -179,10 +179,10 @@ public sealed partial class DiscordMonitor
         }
     }
 
-    /// <summary>"Open in Discord": shows the chosen chat in the Discord app on the computer. It needs a Discord widget's Control option: <see cref="DiscordConfig.AllowControl"/> is for the voice actions only.</summary>
+    /// <summary>"Open in Discord": shows the chosen chat in the Discord app on the computer. It needs a Discord or Discord Quick View widget's Control option: <see cref="DiscordConfig.AllowControl"/> is for the voice actions only.</summary>
     public async Task<string?> ChatOpenAsync()
     {
-        if (!WidgetControl(config.Get())) return "controlling Discord is turned off in the widget's settings";
+        if (!ChatOpenControl(config.Get())) return "controlling Discord is turned off in the widget's settings";
         if (!ChatOn) return "the chat is turned off";
         string? id;
         lock (_chatLock) id = _chatChannel;
@@ -192,7 +192,7 @@ public sealed partial class DiscordMonitor
         try
         {
             await Request("SELECT_TEXT_CHANNEL", new JsonObject { ["channel_id"] = id }, null, CancellationToken.None,
-                stillValid: () => WidgetControl(config.Get()) && ChatOn);
+                stillValid: () => ChatOpenControl(config.Get()) && ChatOn);
             return null;
         }
         catch (Exception ex) { return ex.Message; }

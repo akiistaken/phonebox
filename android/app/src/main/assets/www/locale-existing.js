@@ -31,7 +31,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.cd.plexChoose": "Choose a Plex playlist…",
       "s.cd.plexNone": "No Plex playlists found. Save the server address and token first.",
       "s.cd.plexChecking": "Checking…",
-      "s.cd.plexLoading": "Loading…"
+      "s.cd.plexLoading": "Loading…",
+      "w.discord.allClear": "All clear · no unread pings",
+      "w.discord.markRead": "Mark read",
+      "w.discord.nextPing": "Next ping",
+      "w.discord.unread": "{n} unread"
     }
   },
   "de": {
@@ -602,7 +606,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Leeren",
       "s.idx.on": "Ein",
       "s.idx.off": "Aus",
-      "s.idx.unset": "Nicht festgelegt"
+      "s.idx.unset": "Nicht festgelegt",
+      "w.discord.allClear": "Alles erledigt · keine ungelesenen Hinweise",
+      "w.discord.markRead": "Als gelesen markieren",
+      "w.discord.nextPing": "Nächster Hinweis",
+      "w.discord.unread": "{n} ungelesen"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -1345,7 +1353,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Seiten (keine angehakt = alle)",
       "Plex playlists": "Plex-Playlists",
       "Start configured Plex playlists on a Plex player.": "Startet konfigurierte Plex-Playlists auf einem Plex-Player.",
-      "Plex playlists (none ticked = all)": "Plex-Playlists (keine angekreuzt = alle)"
+      "Plex playlists (none ticked = all)": "Plex-Playlists (keine angekreuzt = alle)",
+      "Discord Quick View": "Discord-Schnellansicht",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Aktuelle Nachrichten aus einem Discord-Kanal auf einen Blick, mit Kanalauswahl und optionalem Öffnen in Discord (benötigt die Discord-App auf dem PC und aktivierten Discord-Chat).",
+      "Allow opening the channel in Discord from the phone": "Öffnen des Kanals in Discord vom Telefon aus erlauben",
+      "Discord Ping Ticker": "Discord-Hinweis-Ticker",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Kompakte Laufleiste für ungelesene Discord-Direktnachrichten und Erwähnungen mit Weiter- und Gelesen-Tasten (benötigt die Discord-App auf dem PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ausblenden, wenn keine ungelesenen Hinweise vorliegen (benachbarte Widgets übernehmen den Platz)"
     },
     "panel": {
       "Last message": "Letzte Nachricht",
@@ -2355,7 +2369,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Effacer",
       "s.idx.on": "Activé",
       "s.idx.off": "Désactivé",
-      "s.idx.unset": "Non défini"
+      "s.idx.unset": "Non défini",
+      "w.discord.allClear": "Tout est lu · aucune alerte non lue",
+      "w.discord.markRead": "Marquer comme lu",
+      "w.discord.nextPing": "Alerte suivante",
+      "w.discord.unread": "{n} non lus"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -3098,7 +3116,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Pages (aucune cochée = toutes)",
       "Plex playlists": "Playlists Plex",
       "Start configured Plex playlists on a Plex player.": "Lance les playlists Plex configurées sur un lecteur Plex.",
-      "Plex playlists (none ticked = all)": "Playlists Plex (aucune cochée = toutes)"
+      "Plex playlists (none ticked = all)": "Playlists Plex (aucune cochée = toutes)",
+      "Discord Quick View": "Aperçu rapide Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Messages récents d'un salon Discord en un coup d'œil, avec sélecteur de salon et ouverture facultative dans Discord (nécessite l'application Discord sur le PC et le chat Discord activé).",
+      "Allow opening the channel in Discord from the phone": "Autoriser l'ouverture du salon dans Discord depuis le téléphone",
+      "Discord Ping Ticker": "Bandeau d'alertes Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Bandeau compact défilant les MP et mentions Discord non lus, avec boutons suivant et marquer comme lu (nécessite l'application Discord sur le PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Masquer lorsqu'il n'y a aucune alerte non lue (les widgets voisins prennent sa place)"
     },
     "panel": {
       "Last message": "Dernier message",
@@ -4108,7 +4132,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Borrar",
       "s.idx.on": "Activado",
       "s.idx.off": "Desactivado",
-      "s.idx.unset": "Sin definir"
+      "s.idx.unset": "Sin definir",
+      "w.discord.allClear": "Todo al día · sin avisos sin leer",
+      "w.discord.markRead": "Marcar como leído",
+      "w.discord.nextPing": "Siguiente aviso",
+      "w.discord.unread": "{n} sin leer"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -4851,7 +4879,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Páginas (ninguna marcada = todas)",
       "Plex playlists": "Listas de Plex",
       "Start configured Plex playlists on a Plex player.": "Inicia las listas de Plex configuradas en un reproductor Plex.",
-      "Plex playlists (none ticked = all)": "Listas de Plex (ninguna marcada = todas)"
+      "Plex playlists (none ticked = all)": "Listas de Plex (ninguna marcada = todas)",
+      "Discord Quick View": "Vista rápida de Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Mensajes recientes de un canal de Discord de un vistazo, con selector de canal y opción de abrir en Discord (requiere la aplicación de Discord en el PC y el chat de Discord activado).",
+      "Allow opening the channel in Discord from the phone": "Permitir abrir el canal en Discord desde el teléfono",
+      "Discord Ping Ticker": "Barra de avisos de Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Barra compacta rotativa para mensajes directos y menciones sin leer de Discord, con controles de siguiente y marcar como leído (requiere la aplicación de Discord en el PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ocultar cuando no haya avisos sin leer (los widgets contiguos ocupan su lugar)"
     },
     "panel": {
       "Last message": "Último mensaje",
@@ -5861,7 +5895,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Cancella",
       "s.idx.on": "Attivo",
       "s.idx.off": "Disattivo",
-      "s.idx.unset": "Non impostato"
+      "s.idx.unset": "Non impostato",
+      "w.discord.allClear": "Tutto letto · nessuna notifica non letta",
+      "w.discord.markRead": "Segna come letto",
+      "w.discord.nextPing": "Notifica successiva",
+      "w.discord.unread": "{n} non letti"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -6604,7 +6642,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Pagine (nessuna spuntata = tutte)",
       "Plex playlists": "Playlist Plex",
       "Start configured Plex playlists on a Plex player.": "Avvia le playlist Plex configurate su un player Plex.",
-      "Plex playlists (none ticked = all)": "Playlist Plex (nessuna selezionata = tutte)"
+      "Plex playlists (none ticked = all)": "Playlist Plex (nessuna selezionata = tutte)",
+      "Discord Quick View": "Vista rapida Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Messaggi recenti di un canale Discord a colpo d'occhio, con selettore canale e apertura facoltativa in Discord (richiede l'app Discord sul PC e la chat Discord attiva).",
+      "Allow opening the channel in Discord from the phone": "Consenti di aprire il canale in Discord dal telefono",
+      "Discord Ping Ticker": "Barra avvisi Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Barra compatta a scorrimento per DM e menzioni Discord non letti, con pulsanti successivo e segna come letto (richiede l'app Discord sul PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Nascondi quando non ci sono avvisi non letti (i widget vicini prendono il suo posto)"
     },
     "panel": {
       "Last message": "Ultimo messaggio",
@@ -7614,7 +7658,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Limpar",
       "s.idx.on": "Ligado",
       "s.idx.off": "Desligado",
-      "s.idx.unset": "Não definido"
+      "s.idx.unset": "Não definido",
+      "w.discord.allClear": "Tudo lido · sem avisos por ler",
+      "w.discord.markRead": "Marcar como lido",
+      "w.discord.nextPing": "Aviso seguinte",
+      "w.discord.unread": "{n} por ler"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -8357,7 +8405,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Páginas (nenhuma marcada = todas)",
       "Plex playlists": "Listas do Plex",
       "Start configured Plex playlists on a Plex player.": "Inicia as listas do Plex configuradas num reprodutor Plex.",
-      "Plex playlists (none ticked = all)": "Listas do Plex (nenhuma marcada = todas)"
+      "Plex playlists (none ticked = all)": "Listas do Plex (nenhuma marcada = todas)",
+      "Discord Quick View": "Vista rápida do Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Mensagens recentes de um canal do Discord num relance, com seletor de canal e opção Abrir no Discord (requer a aplicação Discord no PC e o chat do Discord ativado).",
+      "Allow opening the channel in Discord from the phone": "Permitir abrir o canal no Discord a partir do telemóvel",
+      "Discord Ping Ticker": "Barra de avisos do Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Barra compacta rotativa para mensagens diretas e menções por ler do Discord, com controlos seguinte e marcar como lido (requer a aplicação Discord no PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ocultar quando não houver avisos por ler (os widgets ao lado ocupam o seu lugar)"
     },
     "panel": {
       "Last message": "Última mensagem",
@@ -8904,7 +8958,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Limpar",
       "s.idx.on": "Ativado",
       "s.idx.off": "Desativado",
-      "s.idx.unset": "Não definido"
+      "s.idx.unset": "Não definido",
+      "w.discord.allClear": "Tudo em dia · nenhum aviso não lido",
+      "w.discord.markRead": "Marcar como lido",
+      "w.discord.nextPing": "Próximo aviso",
+      "w.discord.unread": "{n} não lidas"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -8925,7 +8983,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Páginas (nenhuma marcada = todas)",
       "Plex playlists": "Playlists do Plex",
       "Start configured Plex playlists on a Plex player.": "Inicia as playlists do Plex configuradas em um player Plex.",
-      "Plex playlists (none ticked = all)": "Playlists do Plex (nenhuma marcada = todas)"
+      "Plex playlists (none ticked = all)": "Playlists do Plex (nenhuma marcada = todas)",
+      "Discord Quick View": "Visualização rápida do Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Mensagens recentes de um canal do Discord em um relance, com seletor de canal e opção Abrir no Discord (requer o app Discord no PC e o chat do Discord ativado).",
+      "Allow opening the channel in Discord from the phone": "Permitir abrir o canal no Discord pelo celular",
+      "Discord Ping Ticker": "Faixa de avisos do Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Faixa compacta rotativa para DMs e menções não lidas do Discord, com botões próximo e marcar como lido (requer o app Discord no PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ocultar quando não houver avisos não lidos (os widgets ao lado ocupam o espaço)"
     },
     "panel": {
       "Last message": "Última mensagem",
@@ -9617,7 +9681,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Wissen",
       "s.idx.on": "Aan",
       "s.idx.off": "Uit",
-      "s.idx.unset": "Niet ingesteld"
+      "s.idx.unset": "Niet ingesteld",
+      "w.discord.allClear": "Alles bijgewerkt · geen ongelezen meldingen",
+      "w.discord.markRead": "Markeer als gelezen",
+      "w.discord.nextPing": "Volgende melding",
+      "w.discord.unread": "{n} ongelezen"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -10360,7 +10428,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Pagina's (niets aangevinkt = alle)",
       "Plex playlists": "Plex-afspeellijsten",
       "Start configured Plex playlists on a Plex player.": "Start ingestelde Plex-afspeellijsten op een Plex-speler.",
-      "Plex playlists (none ticked = all)": "Plex-afspeellijsten (geen aangevinkt = alle)"
+      "Plex playlists (none ticked = all)": "Plex-afspeellijsten (geen aangevinkt = alle)",
+      "Discord Quick View": "Discord-snelweergave",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Recente berichten uit een Discord-kanaal in één oogopslag, met kanaalkiezer en optioneel Openen in Discord (vereist de Discord-app op de pc en Discord-chat ingeschakeld).",
+      "Allow opening the channel in Discord from the phone": "Openen van het kanaal in Discord vanaf de telefoon toestaan",
+      "Discord Ping Ticker": "Discord-meldingenbalk",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Compacte wisselende balk voor ongelezen Discord-DM's en vermeldingen, met knoppen voor volgende en gelezen (vereist de Discord-app op de pc).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Verbergen als er geen ongelezen meldingen zijn (aangrenzende widgets nemen de plek in)"
     },
     "panel": {
       "Last message": "Laatste bericht",
@@ -11370,7 +11444,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Wyczyść",
       "s.idx.on": "Włączone",
       "s.idx.off": "Wyłączone",
-      "s.idx.unset": "Nie ustawiono"
+      "s.idx.unset": "Nie ustawiono",
+      "w.discord.allClear": "Wszystko przeczytane · brak nieprzeczytanych wzmianek",
+      "w.discord.markRead": "Oznacz jako przeczytane",
+      "w.discord.nextPing": "Następna wzmianka",
+      "w.discord.unread": "{n} nieprzeczyt."
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -12113,7 +12191,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Strony (żadna nie zaznaczona = wszystkie)",
       "Plex playlists": "Playlisty Plex",
       "Start configured Plex playlists on a Plex player.": "Uruchamia skonfigurowane playlisty Plex w odtwarzaczu Plex.",
-      "Plex playlists (none ticked = all)": "Playlisty Plex (żadna zaznaczona = wszystkie)"
+      "Plex playlists (none ticked = all)": "Playlisty Plex (żadna zaznaczona = wszystkie)",
+      "Discord Quick View": "Szybki podgląd Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Ostatnie wiadomości z kanału Discord na pierwszy rzut oka, z wyborem kanału i opcjonalnym Otwórz w Discord (wymaga aplikacji Discord na PC i włączonego czatu Discord).",
+      "Allow opening the channel in Discord from the phone": "Zezwól na otwieranie kanału w Discord z telefonu",
+      "Discord Ping Ticker": "Pasek powiadomień Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Kompaktowy przewijany pasek dla nieprzeczytanych wiadomości prywatnych i wzmianek Discord z przyciskami dalej i oznacz jako przeczytane (wymaga aplikacji Discord na PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ukryj, gdy brak nieprzeczytanych powiadomień (sąsiednie widżety zajmą jego miejsce)"
     },
     "panel": {
       "Last message": "Ostatnia wiadomość",
@@ -13123,7 +13207,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Очистить",
       "s.idx.on": "Включено",
       "s.idx.off": "Выключено",
-      "s.idx.unset": "Не задано"
+      "s.idx.unset": "Не задано",
+      "w.discord.allClear": "Всё прочитано · нет непрочитанных упоминаний",
+      "w.discord.markRead": "Отметить прочитанным",
+      "w.discord.nextPing": "Следующее уведомление",
+      "w.discord.unread": "{n} непрочит."
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -13963,7 +14051,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "No LAN or Tailscale address found": "Не найден адрес в локальной сети или Tailscale",
       "Save first: {title} is not on the phone yet": "Сначала сохраните: страницы «{title}» ещё нет на телефоне",
       "Showing {title} on the phone": "Показываю «{title}» на телефоне",
-      "this page": "эта страница"
+      "this page": "эта страница",
+      "Discord Quick View": "Быстрый просмотр Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Последние сообщения канала Discord одним взглядом, с выбором канала и опцией «Открыть в Discord» (нужно приложение Discord на ПК и включённый чат Discord).",
+      "Allow opening the channel in Discord from the phone": "Разрешить открытие канала в Discord с телефона",
+      "Discord Ping Ticker": "Лента упоминаний Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Компактная строка с переключением непрочитанных личных сообщений и упоминаний Discord, кнопками «Далее» и «Прочитано» (нужно приложение Discord на ПК).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Скрывать, когда нет непрочитанных упоминаний (соседние виджеты займут место)"
     },
     "panel": {
       "Last message": "Последнее сообщение",
@@ -14530,7 +14624,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Εκκαθάριση",
       "s.idx.on": "Ενεργό",
       "s.idx.off": "Ανενεργό",
-      "s.idx.unset": "Μη ορισμένο"
+      "s.idx.unset": "Μη ορισμένο",
+      "w.discord.allClear": "Όλα διαβασμένα · καμία αδιάβαστη ειδοποίηση",
+      "w.discord.markRead": "Σήμανση ως αναγνωσμένο",
+      "w.discord.nextPing": "Επόμενη ειδοποίηση",
+      "w.discord.unread": "{n} αδιάβαστα"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -14554,7 +14652,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Σελίδες (καμία επιλεγμένη = όλες)",
       "Plex playlists": "Λίστες Plex",
       "Start configured Plex playlists on a Plex player.": "Ξεκινά τις λίστες αναπαραγωγής Plex που έχεις ρυθμίσει σε έναν αναπαραγωγέα Plex.",
-      "Plex playlists (none ticked = all)": "Λίστες Plex (καμία επιλεγμένη = όλες)"
+      "Plex playlists (none ticked = all)": "Λίστες Plex (καμία επιλεγμένη = όλες)",
+      "Discord Quick View": "Γρήγορη προβολή Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Πρόσφατα μηνύματα από ένα κανάλι Discord με μια ματιά, με επιλογέα καναλιού και προαιρετικό Άνοιγμα στο Discord (απαιτεί την εφαρμογή Discord στον υπολογιστή και ενεργή συνομιλία Discord).",
+      "Allow opening the channel in Discord from the phone": "Να επιτρέπεται το άνοιγμα του καναλιού στο Discord από το τηλέφωνο",
+      "Discord Ping Ticker": "Γραμμή ειδοποιήσεων Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Συμπαγής κυλιόμενη γραμμή για αδιάβαστα προσωπικά μηνύματα και αναφορές Discord, με κουμπιά επόμενο και αναγνωσμένο (απαιτεί την εφαρμογή Discord στον υπολογιστή).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Απόκρυψη όταν δεν υπάρχουν αδιάβαστες ειδοποιήσεις (τα διπλανά γραφικά παίρνουν τη θέση της)"
     },
     "panel": {
       "Last message": "Τελευταίο μήνυμα",
@@ -15098,7 +15202,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "Xóa",
       "s.idx.on": "Bật",
       "s.idx.off": "Tắt",
-      "s.idx.unset": "Chưa đặt"
+      "s.idx.unset": "Chưa đặt",
+      "w.discord.allClear": "Đã xem hết · không có thông báo chưa đọc",
+      "w.discord.markRead": "Đánh dấu đã đọc",
+      "w.discord.nextPing": "Thông báo tiếp theo",
+      "w.discord.unread": "{n} chưa đọc"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -15122,7 +15230,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "Trang (không chọn = tất cả)",
       "Plex playlists": "Danh sách phát Plex",
       "Start configured Plex playlists on a Plex player.": "Phát các danh sách phát Plex đã cấu hình trên trình phát Plex.",
-      "Plex playlists (none ticked = all)": "Danh sách phát Plex (không chọn = tất cả)"
+      "Plex playlists (none ticked = all)": "Danh sách phát Plex (không chọn = tất cả)",
+      "Discord Quick View": "Tin nhắn nhanh Discord",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Tin nhắn gần đây từ một kênh Discord trong nháy mắt, có bộ chọn kênh và tùy chọn Mở trong Discord (cần ứng dụng Discord trên PC và bật trò chuyện Discord).",
+      "Allow opening the channel in Discord from the phone": "Cho phép mở kênh trong Discord từ điện thoại",
+      "Discord Ping Ticker": "Thanh thông báo Discord",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Thanh gọn tự chuyển đổi cho tin nhắn trực tiếp và lượt nhắc Discord chưa đọc, có nút tiếp và đánh dấu đã đọc (cần ứng dụng Discord trên PC).",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Ẩn khi không có thông báo chưa đọc (các widget bên cạnh sẽ lấp chỗ trống)"
     },
     "panel": {
       "Last message": "Tin nhắn cuối",
@@ -16132,7 +16246,11 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.clear": "清除",
       "s.idx.on": "开启",
       "s.idx.off": "关闭",
-      "s.idx.unset": "未设置"
+      "s.idx.unset": "未设置",
+      "w.discord.allClear": "全部已读 · 没有未读提醒",
+      "w.discord.markRead": "标记已读",
+      "w.discord.nextPing": "下一条提醒",
+      "w.discord.unread": "{n} 条未读"
     },
     "catalog": {
       "MQTT": "MQTT",
@@ -16875,7 +16993,13 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Pages (none ticked = all)": "页面（不勾选 = 全部）",
       "Plex playlists": "Plex 播放列表",
       "Start configured Plex playlists on a Plex player.": "在 Plex 播放器上启动已配置的播放列表。",
-      "Plex playlists (none ticked = all)": "Plex 播放列表（未勾选 = 全部）"
+      "Plex playlists (none ticked = all)": "Plex 播放列表（未勾选 = 全部）",
+      "Discord Quick View": "Discord 快捷消息",
+      "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "一目了然查看 Discord 频道最新消息，支持切换频道与可选的在 Discord 中打开（需要电脑上的 Discord 应用并开启 Discord 聊天）。",
+      "Allow opening the channel in Discord from the phone": "允许从手机在 Discord 中打开该频道",
+      "Discord Ping Ticker": "Discord 提醒滚动条",
+      "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "轮播未读 Discord 私信和提及的紧凑横条，带下一条和标记已读按钮（需要电脑上的 Discord 应用）。",
+      "Hide when there are no unread pings (the widgets next to it take its place)": "没有未读提醒时隐藏（相邻小组件会占据其位置）"
     },
     "panel": {
       "Last message": "最后一条消息",
