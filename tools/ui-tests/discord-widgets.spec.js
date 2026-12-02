@@ -93,3 +93,83 @@ test('both widgets stay within their bounds at compact sizes', async ({ page }) 
     expect(box.width).toBeGreaterThan(100);
   }
 });
+
+test('Quick View does not mark loaded history unread from global chatUnread and keeps mark-read clock-skew safe', async ({ page }) => {
+  await show(page, [chat('c', 0, 0, 6, 4, { control: true })]);
+  const box = page.locator('.w-discord-chat');
+  await expect(box.locator('.dcq-msg').first()).toContainText('hi from the call');
+  // Existing history on first load is not falsely labelled unread even if another channel has unread messages
+  await expect(box.locator('.dcq-pill')).toHaveCount(0);
+
+  // Simulate phone clock ahead of Discord timestamps: mark read uses item timestamps, so a newer message still shows
+  await page.evaluate(() => {
+    const base = Date.now() - 120_000; // Discord clock 2 minutes behind phone clock
+    let stage = 0;
+    const orig = window.fetch;
+    window.fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.url;
+      if (url.includes('/api/discord/chat') && !url.includes('picker=true') && !url.includes('/choose') && !url.includes('/open')) {
+        const msgs = stage === 0
+          ? [{ id: 'm1', author: 'Ada', authorId: '2', avatar: null, color: null, bot: false, text: 'first msg', ts: base, attachments: 0, embed: null }]
+          : [
+              { id: 'm1', author: 'Ada', authorId: '2', avatar: null, color: null, bot: false, text: 'first msg', ts: base, attachments: 0, embed: null },
+              { id: 'm2', author: 'Linus', authorId: '3', avatar: null, color: null, bot: false, text: 'arrived after clear', ts: base + 5000, attachments: 0, embed: null },
+            ];
+        return new Response(JSON.stringify({
+          enabled: true, ready: true, picker: false, voice: false, callName: null,
+          channel: { id: 't1', name: 'general', guild: 'Friends', voice: false },
+          messages: msgs, servers: [{ id: 'g1', name: 'Friends', icon: null, unread: true }], channels: null,
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return orig(input, init);
+    };
+    window.__advanceChatStage = () => { stage = 1; };
+  });
+  await expect(box.locator('.dcq-msg').first()).toContainText('first msg', { timeout: 5000 });
+  await expect(box.locator('.dcq-pill')).toHaveCount(0);
+
+  // Mark read, then deliver a message whose Discord ts is > base yet still behind phone Date.now()
+  await box.locator('.dcq-clear').click();
+  await expect(box.locator('.empty')).toBeVisible();
+  await page.evaluate(() => window.__advanceChatStage());
+  await expect(box.locator('.dcq-msg').first()).toContainText('arrived after clear', { timeout: 5000 });
+  await expect(box.locator('.dcq-pill')).toContainText('1');
+});
+
+test('Ping Ticker keeps message visible with long author/channel names and stays clock-skew safe after mark read', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 360 });
+  await show(page, [pings('p', 0, 0, 12, 1, { autoHide: false })]);
+  const box = page.locator('.w-discord-pings');
+  await expect(box.locator('.dcp-who')).toBeVisible();
+
+  await page.evaluate(() => {
+    const base = Date.now() - 120_000; // agent clock 2 minutes behind phone clock
+    let stage = 0;
+    const orig = window.fetch;
+    window.fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.url;
+      if (url.endsWith('/api/discord')) {
+        const notifications = stage === 0
+          ? [{ ts: base, title: 'VeryLongDiscordDisplayNameExample (#very-long-release-channel-name, VeryLongServerName)', body: '@demo ping body stays visible' }]
+          : [{ ts: base + 5000, title: 'Ada', body: 'newer ping after clear' }];
+        return new Response(JSON.stringify({
+          enabled: true, share: false, shareState: false, chat: false, chatUnread: false,
+          control: false, joinControl: false, widgetControl: false, chatControl: false,
+          snapshot: { connected: true, error: null, user: 'demo', muted: false, deafened: false, channelId: null, channelName: null, channelKind: null, members: [], channels: [], notifications },
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return orig(input, init);
+    };
+    window.__advancePingStage = () => { stage = 1; };
+  });
+
+  await expect(box.locator('.dcp-msg')).toContainText('ping body stays visible', { timeout: 5000 });
+  const msgBox = await box.locator('.dcp-msg').boundingBox();
+  expect(msgBox.width).toBeGreaterThan(40);
+
+  // Mark read, then deliver a notification whose agent ts is > base yet behind phone Date.now()
+  await box.locator('.dcp-clear').click();
+  await expect(box.locator('.dcp-quiet')).toBeVisible();
+  await page.evaluate(() => window.__advancePingStage());
+  await expect(box.locator('.dcp-msg')).toContainText('newer ping after clear', { timeout: 5000 });
+});

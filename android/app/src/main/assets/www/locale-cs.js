@@ -1208,9 +1208,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.on": "Zapnuto",
       "s.idx.off": "Vypnuto",
       "s.idx.unset": "Nenastaveno",
-      "w.discord.allClear": "Vše přečteno · žádné nepřečtené zmínky",
+      "w.discord.allClear": "Vše přečteno · žádná nepřečtená upozornění",
       "w.discord.markRead": "Označit jako přečtené",
-      "w.discord.nextPing": "Další zmínka",
+      "w.discord.nextPing": "Další upozornění",
       "w.discord.unread": "{n} nepřečt."
     },
     "catalog": {
@@ -1973,9 +1973,9 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Discord Quick View": "Rychlý náhled Discordu",
       "Recent messages from a Discord channel at a glance, with channel picker and optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).": "Poslední zprávy z kanálu Discord na první pohled, s výběrem kanálu a volitelným otevřením v Discordu (vyžaduje aplikaci Discord na PC a zapnutý chat Discordu).",
       "Allow opening the channel in Discord from the phone": "Povolit otevření kanálu v Discordu z telefonu",
-      "Discord Ping Ticker": "Lišta zmínek Discordu",
+      "Discord Ping Ticker": "Lišta upozornění Discordu",
       "A compact cycling ticker bar for unread Discord DMs and mentions, with next and mark-read controls (needs the Discord app on the PC).": "Kompaktní přepínací lišta pro nepřečtené soukromé zprávy a zmínky na Discordu s tlačítky další a přečteno (vyžaduje aplikaci Discord na PC).",
-      "Hide when there are no unread pings (the widgets next to it take its place)": "Skrýt, když nejsou žádné nepřečtené zmínky (okolní widgety převezmou její místo)"
+      "Hide when there are no unread pings (the widgets next to it take its place)": "Skrýt, když nejsou žádná nepřečtená upozornění (okolní widgety převezmou její místo)"
     },
     "panel": {
       "Last message": "Poslední zpráva",

@@ -1521,8 +1521,8 @@ html.beat-4 .obs-pill.on .obs-led { box-shadow: 0 0 34px rgba(239, 68, 68, .9); 
 .w-discord-pings.dcp-dm .dcp-dot, .w-discord-pings.dcp-mention .dcp-dot { background: #fff; animation: dcp-pulse 1.6s ease-in-out infinite; }
 @keyframes dcp-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
 .dcp-track { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; overflow: hidden; }
-.dcp-who { flex: none; font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
-.dcp-where { flex: none; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.dcp-who { flex: 0 1 auto; max-width: 40%; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.dcp-where { flex: 0 1 auto; max-width: 30%; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .dcp-msg { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text); opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dcp-quiet { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dcp-ctrls { flex: none; display: flex; align-items: center; gap: 4px; }

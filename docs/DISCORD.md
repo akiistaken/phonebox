@@ -40,7 +40,7 @@ Add a **Discord** widget to a page in the editor. Options:
 | Option | Meaning |
 |---|---|
 | Channels | Show your servers as tiles; tap one to see and join its voice channels |
-| Notifications | Show recent Discord notifications. PhoneBox only asks Discord for them, and only sends them to the phone, while a widget with this option on is on an enabled page |
+| Notifications | Show recent Discord notifications. PhoneBox only asks Discord for them, and only sends them to the phone, while a Discord widget with this option on or a **Discord Ping Ticker** (`discord-pings`) is on an enabled page; remove the Ping Ticker (or disable its page) and turn **Notifications** off on any Discord widget to stop the subscription |
 | Control | Allow mute, deafen, switching between voice activity and push to talk, leave and join from the phone. **Off by default** |
 | Layout | **Servers and their channels in a list** (the default) or **Side by side**, made for a tablet or a large widget |
 
@@ -78,8 +78,8 @@ reconnects, it waits three seconds before hiding, so the page doesn't jump for a
 live preview, nor as a Smart Stack card (a stack has no rows to give away).
 
 Its own **Control** option (off by default) allows **mute, deafen and leave**, and stopping a screen share, nothing
-else: joining, the input mode, starting a share, the app list, the chat and **Open in Discord** stay with the Discord
-widget's own **Control**.
+else: joining, the input mode, starting a share, the app list and the chat stay with the Discord widget's own
+**Control** (**Open in Discord** is also allowed by a **Discord Quick View** widget's own **Control**).
 
 ### Quick View and Ping Ticker
 
@@ -155,10 +155,11 @@ own **Control** on, which learns only *whether* you share, never the apps or the
 
 ## Chat (read-only)
 
-**Settings › General › Discord › Show Discord chat** (off by default) adds a 💬 button to the widget. It shows the
+**Settings › General › Discord › Show Discord chat** (off by default) adds a 💬 button to the widget and enables
+**Discord Quick View** (`discord-chat`). It shows the
 text chat of the voice channel you are in, or a text channel you pick from your servers, and a red dot when a channel
 you opened on the phone has a message from someone else you haven't seen. The phone cannot write: **Open in Discord**
-(needs the **Control** option of a Discord widget on an enabled page; `discord.allowControl` is not enough) only shows
+(needs the **Control** option of a Discord or Discord Quick View widget on an enabled page; `discord.allowControl` is not enough) only shows
 that channel in the Discord app on the computer.
 
 - Turning it on asks Discord for one more permission, `messages.read`, so **Discord asks you to approve PhoneBox again**
@@ -169,7 +170,7 @@ that channel in the Discord app on the computer.
   for at most 25 channels you opened. Listing the channels to pick from reads no messages. Message text is kept in memory
   only: never written to a file or the log, and dropped when the connection to Discord ends or the setting is turned off,
   when Discord is also told to stop sending it.
-- The chat answers only while a Discord widget is on an enabled page.
+- The chat answers only while a Discord or Discord Quick View widget is on an enabled page.
 
 ## What is requested
 
