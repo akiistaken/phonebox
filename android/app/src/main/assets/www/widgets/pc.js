@@ -943,6 +943,8 @@ W['discord-chat'] = {
       const curChanId = chat.channel?.id || null;
       if (!chat.picker && curChanId && curChanId !== seenChanId) {
         seenChanId = curChanId;
+        clearedAt = 0;
+        clearedIds.clear();
         seenTs = rawMsgs.reduce((mx, m) => Math.max(mx, Number(m.ts) || 0), 0);
       }
       const active = rawMsgs.filter((m) => {

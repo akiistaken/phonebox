@@ -109,21 +109,26 @@ test('Quick View does not mark loaded history unread from global chatUnread and 
     window.fetch = async (input, init) => {
       const url = typeof input === 'string' ? input : input.url;
       if (url.includes('/api/discord/chat') && !url.includes('picker=true') && !url.includes('/choose') && !url.includes('/open')) {
+        const isSecondChan = stage === 2;
         const msgs = stage === 0
           ? [{ id: 'm1', author: 'Ada', authorId: '2', avatar: null, color: null, bot: false, text: 'first msg', ts: base, attachments: 0, embed: null }]
-          : [
-              { id: 'm1', author: 'Ada', authorId: '2', avatar: null, color: null, bot: false, text: 'first msg', ts: base, attachments: 0, embed: null },
-              { id: 'm2', author: 'Linus', authorId: '3', avatar: null, color: null, bot: false, text: 'arrived after clear', ts: base + 5000, attachments: 0, embed: null },
-            ];
+          : stage === 1
+            ? [
+                { id: 'm1', author: 'Ada', authorId: '2', avatar: null, color: null, bot: false, text: 'first msg', ts: base, attachments: 0, embed: null },
+                { id: 'm2', author: 'Linus', authorId: '3', avatar: null, color: null, bot: false, text: 'arrived after clear', ts: base + 5000, attachments: 0, embed: null },
+              ]
+            : [{ id: 'm0', author: 'Grace', authorId: '4', avatar: null, color: null, bot: false, text: 'older msg in channel B', ts: base - 10_000, attachments: 0, embed: null }];
         return new Response(JSON.stringify({
           enabled: true, ready: true, picker: false, voice: false, callName: null,
-          channel: { id: 't1', name: 'general', guild: 'Friends', voice: false },
+          channel: isSecondChan
+            ? { id: 't2', name: 'memes', guild: 'Friends', voice: false }
+            : { id: 't1', name: 'general', guild: 'Friends', voice: false },
           messages: msgs, servers: [{ id: 'g1', name: 'Friends', icon: null, unread: true }], channels: null,
         }), { status: 200, headers: { 'Content-Type': 'application/json' } });
       }
       return orig(input, init);
     };
-    window.__advanceChatStage = () => { stage = 1; };
+    window.__setChatStage = (n) => { stage = n; };
   });
   await expect(box.locator('.dcq-msg').first()).toContainText('first msg', { timeout: 5000 });
   await expect(box.locator('.dcq-pill')).toHaveCount(0);
@@ -131,9 +136,15 @@ test('Quick View does not mark loaded history unread from global chatUnread and 
   // Mark read, then deliver a message whose Discord ts is > base yet still behind phone Date.now()
   await box.locator('.dcq-clear').click();
   await expect(box.locator('.empty')).toBeVisible();
-  await page.evaluate(() => window.__advanceChatStage());
+  await page.evaluate(() => window.__setChatStage(1));
   await expect(box.locator('.dcq-msg').first()).toContainText('arrived after clear', { timeout: 5000 });
   await expect(box.locator('.dcq-pill')).toContainText('1');
+
+  // Switching active channel (e.g. joining another voice channel) resets channel-local clear state
+  await box.locator('.dcq-clear').click();
+  await expect(box.locator('.empty')).toBeVisible();
+  await page.evaluate(() => window.__setChatStage(2));
+  await expect(box.locator('.dcq-msg').first()).toContainText('older msg in channel B', { timeout: 5000 });
 });
 
 test('Ping Ticker keeps message visible with long author/channel names and stays clock-skew safe after mark read', async ({ page }) => {
